@@ -10,8 +10,8 @@ Zum Bauen genügt mdBook 0.5.4: `mdbook build` oder `mdbook serve`.
 
 | Fence | Verhalten |
 | --- | --- |
-| `python,fastapi` | vollständiges Programm mit einer App namens `app`, ohne Button |
+| `python,fastapi` | vollständiges Programm mit einer App namens `app`, ▶ übernimmt Änderungen |
 | `http,fastapi-request` | Anfrage, die an die App im Block darüber geschickt wird |
 
-Das Programm wird bei jeder Anfrage neu ausgeführt. Es läuft kein Server, die Anfrage geht direkt an die App.
+Anfragen gehen an den zuletzt übernommenen Stand. Das Programm wird bei jeder Anfrage neu ausgeführt. Es läuft kein Server, die Anfrage geht direkt an die App.
 `runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch.

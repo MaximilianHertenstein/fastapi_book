@@ -21,6 +21,7 @@ An `get` übergeben wir einen Pfad. Die Funktion darunter soll GET-Anfragen für
 In diesem Beispiel wird jede HTTP-GET-Anfrage an `/pathToHelloWorld` mit `respond_hello_world` beantwortet.
 Die Schreibweise mit `@` heißt *Dekorator*. Die Funktion wird an dieser Stelle nur zugeordnet und nicht ausgeführt.
 
+Jetzt können wir die App wieder mit `fastapi dev main.py` starten.
 Unser Server ist unter `http://localhost:8000` erreichbar, und die eben definierte Funktion beantwortet Anfragen an den Pfad `/pathToHelloWorld`.
 Die vollständige URL zum Testen lautet daher `http://localhost:8000/pathToHelloWorld`.
 
