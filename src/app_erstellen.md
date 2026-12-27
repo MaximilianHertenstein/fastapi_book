@@ -19,16 +19,16 @@ Zunächst läuft die Anwendung auf dem lokalen Rechner. Dieser ist unter dem Hos
 FastAPI verwendet standardmäßig Port 8000.
 Wir erreichen unsere Anwendung also unter `http://localhost:8000/`.
 
-Hier im Buch musst du keinen Server starten. Der Button ▶ erscheint, wenn du mit der Maus über den Block mit der HTTP-Anfrage fährst.
-Damit schickst du die Anfrage an die App im Python-Block darüber. Du kannst beide Blöcke ändern.
-Änderungen am Python-Code gelten erst, wenn du sie mit dem Button ▶ am Python-Block übernimmst.
+Hier im Buch musst du keinen Server starten. Der folgende Browser schickt seine Anfragen an die App im Python-Block darüber.
+In die Adresszeile kannst du jede Adresse der App eingeben.
 
-```http,fastapi-request
-GET http://localhost:8000/
-```
+<div class="http-browser" data-url="http://localhost:8000/"></div>
 
-In der Ausgabe stehen der Statuscode, der Content-Type und der Inhalt der Antwort.
-Im Browser siehst du nur den Inhalt `{"detail":"Not Found"}`.
+Im Browser siehst du den Inhalt `{"detail":"Not Found"}`.
+Darunter stehen die HTTP-Anfrage und die HTTP-Antwort mit dem Statuscode `404`.
 
 Die Fehlermeldung zeigt: Der Server weiß noch nicht, wie er Anfragen an diese Adresse beantworten soll.
 Genau das ergänzen wir im nächsten Schritt.
+
+Du kannst auch den Python-Code ändern. Deine Änderungen gelten erst, wenn du sie mit dem Button ▶ übernimmst.
+Er erscheint, wenn du mit der Maus über den Python-Block fährst.

@@ -15,9 +15,7 @@ def respond_hello_world() -> str:
 
 Dieser wird zunächst als gewöhnlicher Text angezeigt:
 
-```http,fastapi-request
-GET http://localhost:8000/pathToHelloWorld
-```
+<div class="http-browser" data-url="http://localhost:8000/pathToHelloWorld"></div>
 
 Damit der HTML-Code korrekt gerendert wird, müssen wir den Content-Type-Header der Antwort auf `text/html` setzen.
 Das geht mit dem Parameter `response_class` der Methode `get`. Wir übergeben ihm die Klasse `HTMLResponse`.
@@ -34,8 +32,6 @@ def respond_hello_world() -> str:
     return "<h1>Hello World</h1>"
 ```
 
-```http,fastapi-request
-GET http://localhost:8000/pathToHelloWorld
-```
+<div class="http-browser" data-url="http://localhost:8000/pathToHelloWorld"></div>
 
-Wenn du die Anfrage abschickst, siehst du unter der Antwort auch, wie der Browser sie anzeigt.
+Jetzt zeigt der Browser `Hello World` als Überschrift an.

@@ -11,7 +11,14 @@ Zum Bauen genügt mdBook 0.5.4: `mdbook build` oder `mdbook serve`.
 | Fence | Verhalten |
 | --- | --- |
 | `python,fastapi` | vollständiges Programm mit einer App namens `app`, ▶ übernimmt Änderungen |
-| `http,fastapi-request` | Anfrage, die an die App im Block darüber geschickt wird |
+| `<div class="http-browser" data-url="http://localhost:8000/"></div>` | Mini-Browser für die App im Block darüber |
+| `html,http-page` | editierbare HTML-Seite, die der nächste Mini-Browser am Anfang anzeigt |
+| `http,http-request` | editierbare Anfrage, die an die App im Block darüber geschickt wird |
 
-Anfragen gehen an den zuletzt übernommenen Stand. Das Programm wird bei jeder Anfrage neu ausgeführt. Es läuft kein Server, die Anfrage geht direkt an die App.
-`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch.
+Anfragen gehen an den zuletzt übernommenen Stand. Variablen der App bleiben bis zum nächsten ▶ erhalten. Es läuft kein Server, die Anfrage geht direkt an die App.
+`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch, `code-editor.js` und `code-editor.css` zusätzlich in `http_book`. `mini-browser.js` und `mini-browser.css` sind in `fastapi_book` und `http_book` identisch.
+Diese Dateien werden hier geändert. `sh scripts/copy-shared.sh` kopiert sie in die anderen Bücher, wenn deren Ordner neben diesem liegen.
+
+## Test
+
+`mdbook build && node tests/browser.mjs` prüft Editor, Runner und Mini-Browser in Firefox (Node ab Version 22). Auf GitHub läuft der Test bei jedem Push, getrennt von der Veröffentlichung.

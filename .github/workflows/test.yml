@@ -1,0 +1,33 @@
+# Prüft die interaktiven Blöcke in Firefox. Läuft getrennt von deploy.yml und hält die Veröffentlichung nicht auf.
+name: Test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "0.5.4"
+
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build Book
+        run: mdbook build
+
+      - name: Test
+        run: node tests/browser.mjs

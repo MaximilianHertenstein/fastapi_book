@@ -25,8 +25,6 @@ Jetzt können wir die App wieder mit `fastapi dev main.py` starten.
 Unser Server ist unter `http://localhost:8000` erreichbar, und die eben definierte Funktion beantwortet Anfragen an den Pfad `/pathToHelloWorld`.
 Die vollständige URL zum Testen lautet daher `http://localhost:8000/pathToHelloWorld`.
 
-```http,fastapi-request
-GET http://localhost:8000/pathToHelloWorld
-```
+<div class="http-browser" data-url="http://localhost:8000/pathToHelloWorld"></div>
 
 FastAPI wandelt den Rückgabewert in JSON um. Deshalb steht der String in der Antwort in Anführungszeichen.

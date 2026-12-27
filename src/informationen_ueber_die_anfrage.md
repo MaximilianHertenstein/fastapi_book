@@ -21,9 +21,7 @@ def greet_user(username: str) -> str:
 
 Beim Aufruf von
 
-```http,fastapi-request
-GET http://localhost:8000/getGreeting?username=Nino
-```
+<div class="http-browser" data-url="http://localhost:8000/getGreeting?username=Nino"></div>
 
 wird `"Hello Nino"` angezeigt.
 
@@ -47,9 +45,7 @@ def greet_user_path_param(username: str) -> str:
 
 Beim Aufruf von
 
-```http,fastapi-request
-GET http://localhost:8000/Pana/getGreeting
-```
+<div class="http-browser" data-url="http://localhost:8000/Pana/getGreeting"></div>
 
 wird `"Hello Pana"` angezeigt.
 
@@ -57,7 +53,7 @@ wird `"Hello Pana"` angezeigt.
 
 Das folgende Formular sendet die Eingabe als POST-Request an die relative Adresse `/getGreeting`:
 
-```html
+```html,http-page
 <form action="/getGreeting" method="post">
     <input type="text" name="username" value="" />
     <button type="submit">Absenden</button>
@@ -82,10 +78,18 @@ def greet_user_form_param(username: str = Form()) -> str:
 
 Da wir mit dieser Funktion POST-Anfragen beantworten, nutzen wir in der Routen-Definition die Methode `post`.
 
-Der Browser schickt beim Absenden des Formulars eine Anfrage wie diese. Der `Request-Body` steht nach der Leerzeile.
+Der folgende Browser zeigt das Formular von oben an. Gib einen Namen ein und klicke auf „Absenden“.
 
-```http,fastapi-request
-POST http://localhost:8000/getGreeting
+<div class="http-browser" data-url="http://localhost:8000/"></div>
+
+Mit dem Button ▶ am HTML-Block lädst du das Formular neu.
+
+Die POST-Anfrage kannst du auch selbst schreiben. Der `Request-Body` steht nach der Leerzeile.
+Mit dem Button ▶ schickst du sie ab.
+
+```http,http-request
+POST /getGreeting HTTP/1.1
+Host: localhost:8000
 Content-Type: application/x-www-form-urlencoded
 
 username=Frieda
@@ -107,8 +111,9 @@ def respond_accept_header(accept: str = Header()) -> str:
     return accept
 ```
 
-```http,fastapi-request
-GET http://localhost:8000/acceptHeader
+```http,http-request
+GET /acceptHeader HTTP/1.1
+Host: localhost:8000
 Accept: text/html
 ```
 
