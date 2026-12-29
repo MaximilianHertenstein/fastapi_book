@@ -16,7 +16,7 @@ Zum Bauen genügt mdBook 0.5.4: `mdbook build` oder `mdbook serve`.
 | `http,http-request` | editierbare Anfrage, die an die App im Block darüber geschickt wird |
 
 Anfragen gehen an den zuletzt übernommenen Stand. Variablen der App bleiben bis zum nächsten ▶ erhalten. Es läuft kein Server, die Anfrage geht direkt an die App.
-`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch, `code-editor.js` und `code-editor.css` zusätzlich in `http_book`. `mini-browser.js` und `mini-browser.css` sind in `jinja_book`, `fastapi_book` und `http_book` identisch, `tests/firefox.mjs` und `test.yml` in allen vier Büchern.
+`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch, `code-editor.js` und `code-editor.css` zusätzlich in `http_book`, `java_book` und `cpp_book`. `mini-browser.js` und `mini-browser.css` sind in `jinja_book`, `fastapi_book` und `http_book` identisch, `tests/firefox.mjs` und `test.yml` in allen neun Büchern.
 Diese Dateien werden hier geändert. `sh scripts/copy-shared.sh` kopiert sie in die anderen Bücher, wenn deren Ordner neben diesem liegen.
 
 ## Test
