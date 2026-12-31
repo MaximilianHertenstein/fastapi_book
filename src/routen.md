@@ -20,6 +20,9 @@ Das Objekt `app` stellt unter anderem die Methode `get` bereit.
 An `get` übergeben wir einen Pfad. Die Funktion darunter soll GET-Anfragen für diesen Pfad beantworten.
 In diesem Beispiel wird jede HTTP-GET-Anfrage an `/pathToHelloWorld` mit `respond_hello_world` beantwortet.
 Die Schreibweise mit `@` heißt *Dekorator*. Die Funktion wird an dieser Stelle nur zugeordnet und nicht ausgeführt.
+Erst wenn eine passende Anfrage ankommt, wird die Funktion aufgerufen.
+
+![Der Browser schickt GET /pathToHelloWorld. app sucht die passende Route und ruft die Funktion respond_hello_world auf. Ihr Rückgabewert "Hello World" wird mit dem Statuscode 200 an den Browser geschickt.](diagramme/route.svg)
 
 Jetzt können wir die App wieder mit `fastapi dev main.py` starten.
 Unser Server ist unter `http://localhost:8000` erreichbar, und die eben definierte Funktion beantwortet Anfragen an den Pfad `/pathToHelloWorld`.

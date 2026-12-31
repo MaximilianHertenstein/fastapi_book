@@ -1,0 +1,74 @@
+/* Gehört zu terminal.js. */
+
+.terminal {
+    margin: 1.5rem 0 1rem;
+    padding: .75rem;
+    border: 1px solid var(--table-border-color);
+    border-radius: 8px;
+    background: var(--quote-bg);
+
+    & [hidden] {
+        display: none;
+    }
+
+    & pre {
+        margin: 0;
+        font: 1.4rem/1.5 var(--mono-font);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    & strong {
+        font: 600 1.3rem/1.4 sans-serif;
+    }
+}
+
+.terminal-screen {
+    padding: .75rem;
+    border-radius: 4px;
+    background: #1d1f21;
+    color: #e6e6e6;
+    cursor: text;
+
+    & .terminal-log {
+        max-height: 24rem;
+        overflow-y: auto;
+        background: none;
+    }
+}
+
+.terminal-input {
+    display: flex;
+    gap: .75rem;
+    font: 1.4rem/1.5 var(--mono-font);
+
+    & .terminal-prompt {
+        color: #8fd18f;
+        white-space: nowrap;
+    }
+
+    & input {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+    }
+
+    &:focus-within {
+        box-shadow: 0 2px 0 #8fd18f;
+    }
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: .5rem;
+    margin: .75rem 0;
+
+    & button {
+        font-size: 1.4rem;
+    }
+}
