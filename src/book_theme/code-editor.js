@@ -1,6 +1,6 @@
 // Editierbare Codeblöcke mit ▶-Button. Diese Datei und code-editor.css sind in python_book, jinja_book,
-// fastapi_book, http_book, java_book und cpp_book identisch: hier ändern, dann scripts/copy-shared.sh in fastapi_book ausführen.
-// Muss in book.toml vor runner.js, http.js, java-runner.js bzw. cpp-runner.js stehen.
+// fastapi_book, http_book, java_book, cpp_book, javalin_book und jte_book identisch: hier ändern, dann scripts/copy-shared.sh in fastapi_book ausführen.
+// Muss in book.toml vor runner.js, http.js, java-runner.js, java-web-runner.js bzw. cpp-runner.js stehen.
 window.codeEditor = (() => {
   const el = (tag, props, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -10,7 +10,8 @@ window.codeEditor = (() => {
 
   // Editierter Code robust lesen: innerText bildet <br>/<div> aus
   // contentEditable-Umbrüchen auf \n ab, textContent würde Zeilen verkleben.
-  const codeOf = (block) => block.innerText ?? block.textContent;
+  // In einem zugeklappten <details> ist innerText leer.
+  const codeOf = (block) => block.innerText || block.textContent;
 
   const rehighlight = (block) => {
     const code = codeOf(block);
