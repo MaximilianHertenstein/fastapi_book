@@ -18,7 +18,7 @@ Zum Bauen genügt mdBook 0.5.4: `mdbook build` oder `mdbook serve`.
 
 Anfragen gehen an den zuletzt übernommenen Stand. Variablen der App bleiben bis zum nächsten ▶ erhalten. Es läuft kein Server, die Anfrage geht direkt an die App.
 Im Browser läuft FastAPI 0.136.1 aus Pyodide, die Anleitung im Buch installiert 0.169.0.
-`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch, `code-editor.js` und `code-editor.css` zusätzlich in `http_book`, `java_book`, `cpp_book`, `javalin_book` und `jte_book`. `mini-browser.js` und `mini-browser.css` sind in `jinja_book`, `fastapi_book`, `http_book`, `javalin_book` und `jte_book` identisch, `tests/firefox.mjs` und `test.yml` in allen Büchern.
+`runner.js` und `runner.css` sind in `python_book`, `jinja_book` und `fastapi_book` identisch, `code-editor.js` und `code-editor.css` zusätzlich in `http_book`, `java_book`, `cpp_book`, `javalin_book`, `jte_book` und `js_book`. `mini-browser.js` und `mini-browser.css` sind in `jinja_book`, `fastapi_book`, `http_book`, `javalin_book` und `jte_book` identisch, `tests/firefox.mjs` und `test.yml` in allen Büchern.
 Diese Dateien werden hier geändert. `sh scripts/copy-shared.sh` kopiert sie in die anderen Bücher, wenn deren Ordner neben diesem liegen.
 
 ## Diagramme
