@@ -14,6 +14,8 @@ done
 mkdir -p jte_book/src/book_theme/lib
 cp javalin_book/src/book_theme/java-web-runner.* jte_book/src/book_theme/
 cp javalin_book/src/book_theme/lib/* jte_book/src/book_theme/lib/
+# Danach in java_book neu bauen: sh java-runner/build.sh
+cp javalin_book/java-web-runner/buch/Blocks.java java_book/java_book/java-runner/buch/
 cp "$from"/code-editor.* "$from"/keyboard-guard.js js_book/src/book_theme/
 cp "$from"/code-editor.* java_book/java_book/src/book-theme/
 cp "$from"/code-editor.* cpp_book/src/book_theme/
