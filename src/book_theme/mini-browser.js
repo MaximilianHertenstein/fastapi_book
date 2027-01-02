@@ -12,6 +12,8 @@ window.miniBrowser = (() => {
   const parseUrl = (text, base) => {
     const url = new URL(base || /^[a-z]+:\/\//i.test(text) ? text : `http://${text}`, base);
     if (!/^https?:$/.test(url.protocol)) throw new TypeError('kein HTTP');
+    // Beides meint den eigenen Rechner. fastapi dev zeigt 127.0.0.1 an.
+    if (url.hostname === '127.0.0.1') url.hostname = 'localhost';
     // github.com und hypermedia.systems leiten auf https um. HTTP/2 verwenden Browser auch nur dort.
     if (url.hostname !== 'localhost') url.protocol = 'https:';
     url.hash = '';

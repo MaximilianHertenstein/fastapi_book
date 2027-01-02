@@ -214,4 +214,8 @@ def endlos():
   await type(1, 'uvx fastapi-new gaestebuch', 'cd gaestebuch', 'uv run fastapi dev');
   await openApp(1);
   await until(/200 OK[^]*\{"message":"Hello World"\}/, answer, 1);
+  // Diese Adresse steht in der Meldung des Terminals.
+  await inPage(() => { document.querySelectorAll('.http-address input')[1].value = 'http://127.0.0.1:8000/docs'; });
+  await openApp(1);
+  await until(/GET \/docs[^]*200 OK/, answer, 1);
 });
