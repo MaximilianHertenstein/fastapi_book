@@ -14,8 +14,12 @@ done
 mkdir -p jte_book/src/book_theme/lib
 cp javalin_book/src/book_theme/java-web-runner.* jte_book/src/book_theme/
 cp javalin_book/src/book_theme/lib/* jte_book/src/book_theme/lib/
-# Danach in java_book neu bauen (sh java-runner/build.sh) und dieses Skript noch einmal ausführen, damit datastructures_book das neue jar bekommt.
-cp javalin_book/java-web-runner/buch/Blocks.java java_book/java_book/java-runner/buch/
+# Ein geändertes Blocks.java braucht im java_book ein neues jar (JDK 25). Klappt das nicht, versucht es der nächste Aufruf noch einmal.
+blocks=java_book/java_book/java-runner/buch/Blocks.java
+if ! cmp -s javalin_book/java-web-runner/buch/Blocks.java "$blocks"; then
+  cp javalin_book/java-web-runner/buch/Blocks.java "$blocks"
+  sh java_book/java_book/java-runner/build.sh || { rm "$blocks"; exit 1; }
+fi
 cp "$from"/code-editor.* "$from"/keyboard-guard.js js_book/src/book_theme/
 cp "$from"/code-editor.* java_book/java_book/src/book-theme/
 cp "$from"/code-editor.* cpp_book/src/book_theme/
